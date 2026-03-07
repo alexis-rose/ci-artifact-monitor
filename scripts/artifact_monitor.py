@@ -1,6 +1,8 @@
 import os
 import argparse
-
+from github_fetch import fetch_artifacts
+from report_generator import generate_report
+from reliability_engine import calculate_pipeline_health
 
 def scan_local_artifacts(folder_path):
 
@@ -27,6 +29,7 @@ def scan_local_artifacts(folder_path):
 
     print(f"\nTotal artifacts: {len(artifacts)}")
 
+    return artifacts
 
 if __name__ == "__main__":
 
@@ -37,7 +40,26 @@ if __name__ == "__main__":
         help="Scan local build folder"
     )
 
+    parser.add_argument(
+        "--github",
+        help="Fetch artifacts from GitHub repo (format: owner/repo)"
+    )
+
+    parser.add_argument(
+    "--report",
+    help="Generate artifact report"
+    )
+    
+    artifacts = []
     args = parser.parse_args()
 
     if args.local:
-        scan_local_artifacts(args.local)
+        artifacts = scan_local_artifacts(args.local)
+
+        if args.report:
+            generate_report(artifacts)
+        calculate_pipeline_health(artifacts, "../sample_builds/build.log")
+
+    if args.github:
+        owner, repo = args.github.split("/")
+        artifacts = fetch_artifacts(owner, repo)
