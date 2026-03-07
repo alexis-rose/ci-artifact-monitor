@@ -46,19 +46,27 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
-    "--report",
-    help="Generate artifact report"
+        "--report",
+        action="store_true",
+        help="Generate artifact report"
     )
-    
-    artifacts = []
+
     args = parser.parse_args()
+
+    artifacts = []
 
     if args.local:
         artifacts = scan_local_artifacts(args.local)
 
-        if args.report:
-            generate_report(artifacts)
-        calculate_pipeline_health(artifacts, "../sample_builds/build.log")
+        if not artifacts:
+            print("No artifacts found.")
+        else:
+
+            if args.report:
+                generate_report(artifacts)
+
+            log_path = f"{args.local}/build.log"
+            calculate_pipeline_health(artifacts, log_path)
 
     if args.github:
         owner, repo = args.github.split("/")

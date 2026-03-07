@@ -7,10 +7,11 @@ def generate_report(artifacts):
         print("No artifacts to report.")
         return
 
-    report_folder = "../reports"
-    report_file = os.path.join(report_folder, "artifact_report.csv")
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    report_path = os.path.join(base_dir, "reports")
+    report_file = os.path.join(report_path, "artifact_report.csv")
 
-    os.makedirs(report_folder, exist_ok=True)
+    os.makedirs(report_path, exist_ok=True)
 
     print("\nGenerating report...")
 

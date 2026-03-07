@@ -1,4 +1,8 @@
-# CI Artifact Monitor
+## CI Artifact Monitor
+
+A Python automation tool for monitoring CI pipeline artifacts, analyzing firmware build logs, and generating reliability insights across builds.
+
+The project simulates automation workflows commonly used in embedded firmware CI/CD environments integrating GitHub Actions artifact metadata and pipeline log analysis.
 
 ## Overview
 
@@ -78,7 +82,7 @@ python scripts/artifact_monitor.py --local ../sample_builds
 Optional report generation:
 
 ```bash
-python scripts/artifact_monitor.py --local ../sample_builds --report yes
+python scripts/artifact_monitor.py --local sample_builds --report
 ```
 
 Output includes:
